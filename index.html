@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Pemilihan RT - POC</title>
+</head>
+<body>
+  <h1>Pemilihan RT</h1>
+  <form id="voteForm">
+    <label>Nama:
+      <input type="text" name="nama" required />
+    </label><br><br>
+
+    <label>Pilih Kandidat:</label><br>
+    <input type="radio" name="kandidat" value="Calon 1" required> Calon 1<br>
+    <input type="radio" name="kandidat" value="Calon 2"> Calon 2<br>
+    <input type="radio" name="kandidat" value="Calon 3"> Calon 3<br><br>
+
+    <button type="submit">Kirim Suara</button>
+  </form>
+
+  <p id="result"></p>
+
+  <script>
+    document.getElementById('voteForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const formData = new FormData(e.target);
+
+      const res = await fetch('/api/submit-vote', {
+        method: 'POST',
+        body: JSON.stringify({
+          nama: formData.get('nama'),
+          kandidat: formData.get('kandidat')
+        }),
+        headers: { 'Content-Type': 'application/json' }
+      });
+
+      const data = await res.json();
+      document.getElementById('result').textContent = data.message;
+    });
+  </script>
+</body>
+</html>
+
